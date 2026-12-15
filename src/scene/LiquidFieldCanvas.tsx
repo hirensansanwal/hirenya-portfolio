@@ -298,10 +298,12 @@ export function LiquidFieldCanvas() {
   }
 
   return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 h-full w-full block"
-    />
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
+      <canvas
+        ref={canvasRef}
+        className="block h-full w-full"
+      />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_74%_44%,transparent_20%,rgba(8,8,10,0.62)_80%)]" />
+    </div>
   );
 }
