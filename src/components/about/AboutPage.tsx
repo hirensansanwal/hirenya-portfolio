@@ -238,7 +238,7 @@ export function AboutPage({ onReturnHome, onOpenProject }: AboutPageProps) {
               {OWNER.storyMotto}
             </span>
           </h1>
-          <p className="mt-8 max-w-2xl text-base leading-relaxed text-[#9B978E] sm:text-xl">
+          <p className="mt-8 max-w-2xl text-base leading-relaxed text-[#D0CCC3] sm:text-xl">
             From early graphic compositions and 3D object studies to real-time WebGL2 shaders,
             spring physics, and Transformer internals at{' '}
             <span className="text-[#F2EFE9]">
@@ -248,7 +248,7 @@ export function AboutPage({ onReturnHome, onOpenProject }: AboutPageProps) {
           </p>
         </div>
 
-        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#9B978E]">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#C2BEB6]">
           <span>SCROLL TO ENTER CHAPTER 01 · THE JOURNEY</span>
           <span className="text-[#FF4D1C]">00 / 04</span>
         </div>

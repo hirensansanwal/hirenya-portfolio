@@ -103,7 +103,7 @@ void main() {
   vec3 vv = cross(uu, ww);
   vec3 rd = normalize(uv.x * uu + uv.y * vv + 1.65 * ww);
 
-  vec3 bg = vec3(0.031, 0.031, 0.038);
+  vec3 bg = vec3(0.0025, 0.0025, 0.0032);
   vec3 col = bg;
 
   float t = 0.0;
@@ -131,9 +131,9 @@ void main() {
     float rimDiff = max(dot(n, rimDir), 0.0);
     vec3 halfVec = normalize(keyDir + v);
     float spec = pow(max(dot(n, halfVec), 0.0), 42.0);
-    float fresnel = pow(1.0 - max(dot(n, v), 0.0), 3.2);
+    float fresnel = pow(1.0 - max(dot(n, v), 0.0), 4.6);
 
-    vec3 obsidian = vec3(0.028, 0.029, 0.036);
+    vec3 obsidian = vec3(0.007, 0.007, 0.011);
     vec3 boneLight = vec3(0.95, 0.93, 0.89);
     vec3 vermilion = vec3(1.0, 0.302, 0.11);
 
@@ -141,7 +141,7 @@ void main() {
     col = obsidian;
     col += diff * boneLight * 0.11;
     col += rimDiff * vec3(0.18, 0.19, 0.24) * 0.24;
-    col += spec * boneLight * 0.38;
+    col += spec * boneLight * 0.28;
     col += fresnel * mix(boneLight * 0.36, vermilion, 0.6 + 0.3 * sin(uTime * 0.5)) * vermilionBoost;
 
     float fog = 1.0 - exp(-0.024 * hit * hit);
@@ -151,10 +151,10 @@ void main() {
   // Attenuate smoothly during Gallery Bone light act and Story middle scroll for crisp typography contrast
   float scrollFade = uMode < 0.5
     ? mix(0.82, 0.16, smoothstep(0.10, 0.28, uProgress) * (1.0 - smoothstep(0.76, 0.92, uProgress)))
-    : mix(0.56, 0.24, smoothstep(0.08, 0.40, uProgress));
+    : mix(0.42, 0.18, smoothstep(0.08, 0.40, uProgress));
   scrollFade *= (1.0 - uLightAct * 0.78);
 
-  col = mix(bg, col, clamp(scrollFade + uPortal * 0.60, 0.10, 0.92));
+  col = mix(bg, col, clamp(scrollFade + uPortal * 0.55, 0.10, 0.88));
   col = aces(col * 1.1);
   col = pow(col, vec3(1.0 / 2.2));
   fragColor = vec4(col, 1.0);
@@ -303,7 +303,7 @@ export function LiquidFieldCanvas() {
         ref={canvasRef}
         className="block h-full w-full"
       />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_74%_44%,transparent_20%,rgba(8,8,10,0.62)_80%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_74%_44%,transparent_18%,rgba(8,8,10,0.68)_82%)]" />
     </div>
   );
 }
