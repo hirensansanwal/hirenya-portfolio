@@ -267,7 +267,7 @@ export function AboutPage({ onReturnHome, onOpenProject }: AboutPageProps) {
                 className="flex min-h-[75vh] w-full flex-col justify-between border-b border-white/15 px-6 py-20 sm:px-10 lg:h-[100svh] lg:w-screen lg:border-b-0 lg:border-r lg:px-16 lg:py-28"
               >
                 <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-12 lg:grid-cols-12">
-                  <div className="lg:col-span-7">
+                  <div className="min-w-0 lg:col-span-7">
                     <p className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#FF4D1C]">
                       {panel.kicker}
                     </p>
@@ -283,7 +283,7 @@ export function AboutPage({ onReturnHome, onOpenProject }: AboutPageProps) {
                   </div>
 
                   {/* Minimal Hairline Code Specimen (Zero Glass Card Slop) */}
-                  <div className="border-l-2 border-[#FF4D1C] pl-6 lg:col-span-5">
+                  <div className="min-w-0 border-l-2 border-[#FF4D1C] pl-6 lg:col-span-5">
                     <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#9B978E]">
                       {panel.codeTitle}
                     </p>
