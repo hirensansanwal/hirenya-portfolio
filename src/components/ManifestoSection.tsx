@@ -71,14 +71,16 @@ export function ManifestoSection() {
             {STATEMENT_WORDS.map((word, idx) => {
               const isAccent = word === 'physical' || word === 'GPU' || word === 'AI.';
               return (
-                <span
-                  key={`${word}-${idx}`}
-                  data-scrub-word
-                  className={`inline-block mr-[0.26em] ${
-                    isAccent ? 'font-serif-editorial italic text-[#FF4D1C] font-normal' : ''
-                  }`}
-                >
-                  {word}
+                <span key={`${word}-${idx}`}>
+                  <span
+                    data-scrub-word
+                    className={`inline-block ${
+                      isAccent ? 'font-serif-editorial italic text-[#FF4D1C] font-normal' : ''
+                    }`}
+                  >
+                    {word}
+                  </span>
+                  {idx < STATEMENT_WORDS.length - 1 ? ' ' : ''}
                 </span>
               );
             })}

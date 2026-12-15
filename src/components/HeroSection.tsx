@@ -102,7 +102,7 @@ export function HeroSection({ onNavigateStory }: HeroSectionProps) {
           {OWNER.university} · {OWNER.institute}
         </p>
 
-        <h1 className="mt-5 font-display text-[clamp(3.3rem,10.5vw,9.6rem)] font-semibold leading-[0.88] tracking-[-0.045em] text-[#F2EFE9]">
+        <h1 className="mt-5 font-display text-[clamp(2.75rem,9.2vw,9.2rem)] font-semibold leading-[0.88] tracking-[-0.045em] text-[#F2EFE9]">
           <span className="mask-line block">
             <span data-hero-line className="inline-block">
               HIRENYA

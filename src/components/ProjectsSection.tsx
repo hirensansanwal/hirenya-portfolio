@@ -47,13 +47,15 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
     quickXRef.current = gsap.quickTo(el, 'x', { duration: 0.34, ease: 'power3.out' });
     quickYRef.current = gsap.quickTo(el, 'y', { duration: 0.34, ease: 'power3.out' });
 
-    const onMove = (e: PointerEvent) => {
+    const onMove = (e: MouseEvent) => {
       quickXRef.current?.(e.clientX + 28);
       quickYRef.current?.(e.clientY - 115);
     };
     window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('mousemove', onMove, { passive: true });
     return () => {
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('mousemove', onMove);
     };
   }, [canHoverPointer]);
 
@@ -170,7 +172,12 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
               return (
                 <article
                   key={project.id}
-                  onMouseEnter={() => setHoveredIdx(idx)}
+                  onMouseEnter={(e) => {
+                    if (floatRef.current) {
+                      gsap.set(floatRef.current, { x: e.clientX + 28, y: e.clientY - 115 });
+                    }
+                    setHoveredIdx(idx);
+                  }}
                   onFocus={() => setHoveredIdx(idx)}
                   onBlur={() => setHoveredIdx(null)}
                   className={`group relative border-b border-white/15 py-8 transition-opacity duration-300 sm:py-11 ${
@@ -240,23 +247,27 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
               <div
                 ref={floatRef}
                 aria-hidden="true"
-                className="pointer-events-none fixed left-0 top-0 z-40 h-[230px] w-[340px] origin-center overflow-hidden border border-white/20 bg-[#0F0F12] shadow-2xl transition-[opacity,transform] duration-300 ease-out"
-                style={{
-                  opacity: hoveredIdx !== null ? 1 : 0,
-                  transform: `scale(${hoveredIdx !== null ? 1 : 0.86})`,
-                }}
+                className="pointer-events-none fixed left-0 top-0 z-40 h-[230px] w-[340px] will-change-transform"
               >
-                <ProjectPreviewCanvas
-                  kind={activeProject.previewKind}
-                  active={hoveredIdx !== null}
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#08080A]/90 via-[#08080A]/45 to-transparent px-4 py-3">
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#F2EFE9]">
-                    {activeProject.metrics}
-                  </span>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FF4D1C] font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#08080A]">
-                    View
-                  </span>
+                <div
+                  className="relative h-full w-full origin-center overflow-hidden border border-white/20 bg-[#0F0F12] shadow-2xl transition-[opacity,transform] duration-300 ease-out"
+                  style={{
+                    opacity: hoveredIdx !== null ? 1 : 0,
+                    transform: `scale(${hoveredIdx !== null ? 1 : 0.86})`,
+                  }}
+                >
+                  <ProjectPreviewCanvas
+                    kind={activeProject.previewKind}
+                    active={hoveredIdx !== null}
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-[#08080A]/95 via-[#08080A]/60 to-transparent px-4 py-3">
+                    <span className="truncate font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#F2EFE9]">
+                      {activeProject.metrics}
+                    </span>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FF4D1C] font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#08080A]">
+                      View
+                    </span>
+                  </div>
                 </div>
               </div>
             )}

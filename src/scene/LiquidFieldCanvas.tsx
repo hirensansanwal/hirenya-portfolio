@@ -96,8 +96,8 @@ void main() {
 
   // Camera glides smoothly backward in middle sections so hero stays calm and uncluttered
   float midRecede = uMode < 0.5 ? sin(clamp(uProgress, 0.0, 1.0) * 3.14159) * 1.45 : 0.0;
-  vec3 ro = vec3(uMouse.x * 0.22, uMouse.y * 0.14 + (uMode > 0.5 ? 0.38 : 0.0), 3.45 + midRecede - uPortal * 0.45);
-  vec3 ta = vec3(0.0, uMode > 0.5 ? -0.1 : 0.0, 0.0);
+  vec3 ro = vec3(uMouse.x * 0.22, uMouse.y * 0.14 + (uMode > 0.5 ? 0.55 : 0.0), (uMode > 0.5 ? 4.15 : 3.45) + midRecede - uPortal * 0.45);
+  vec3 ta = vec3(uMode > 0.5 ? 0.0 : -0.32, uMode > 0.5 ? -0.35 : 0.0, 0.0);
   vec3 ww = normalize(ta - ro);
   vec3 uu = normalize(cross(ww, vec3(0.0, 1.0, 0.0)));
   vec3 vv = cross(uu, ww);
@@ -133,28 +133,28 @@ void main() {
     float spec = pow(max(dot(n, halfVec), 0.0), 42.0);
     float fresnel = pow(1.0 - max(dot(n, v), 0.0), 3.2);
 
-    vec3 obsidian = vec3(0.055, 0.056, 0.068);
+    vec3 obsidian = vec3(0.028, 0.029, 0.036);
     vec3 boneLight = vec3(0.95, 0.93, 0.89);
     vec3 vermilion = vec3(1.0, 0.302, 0.11);
 
-    float vermilionBoost = 0.75 + uPortal * 0.85;
+    float vermilionBoost = 0.72 + uPortal * 0.85;
     col = obsidian;
-    col += diff * boneLight * 0.26;
-    col += rimDiff * vec3(0.22, 0.23, 0.28) * 0.32;
-    col += spec * boneLight * 0.78;
-    col += fresnel * mix(boneLight * 0.45, vermilion, 0.55 + 0.35 * sin(uTime * 0.5)) * vermilionBoost;
+    col += diff * boneLight * 0.11;
+    col += rimDiff * vec3(0.18, 0.19, 0.24) * 0.24;
+    col += spec * boneLight * 0.38;
+    col += fresnel * mix(boneLight * 0.36, vermilion, 0.6 + 0.3 * sin(uTime * 0.5)) * vermilionBoost;
 
-    float fog = 1.0 - exp(-0.018 * hit * hit);
+    float fog = 1.0 - exp(-0.024 * hit * hit);
     col = mix(col, bg, fog);
   }
 
-  // Attenuate smoothly during Gallery Bone light act and Story middle scroll
+  // Attenuate smoothly during Gallery Bone light act and Story middle scroll for crisp typography contrast
   float scrollFade = uMode < 0.5
-    ? mix(1.0, 0.18, smoothstep(0.14, 0.34, uProgress) * (1.0 - smoothstep(0.76, 0.92, uProgress)))
-    : mix(0.85, 0.36, smoothstep(0.12, 0.45, uProgress));
-  scrollFade *= (1.0 - uLightAct * 0.72);
+    ? mix(0.82, 0.16, smoothstep(0.10, 0.28, uProgress) * (1.0 - smoothstep(0.76, 0.92, uProgress)))
+    : mix(0.56, 0.24, smoothstep(0.08, 0.40, uProgress));
+  scrollFade *= (1.0 - uLightAct * 0.78);
 
-  col = mix(bg, col, clamp(scrollFade + uPortal * 0.65, 0.14, 1.0));
+  col = mix(bg, col, clamp(scrollFade + uPortal * 0.60, 0.10, 0.92));
   col = aces(col * 1.1);
   col = pow(col, vec3(1.0 / 2.2));
   fragColor = vec4(col, 1.0);
