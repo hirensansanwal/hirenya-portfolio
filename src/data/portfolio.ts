@@ -77,11 +77,11 @@ export const PROJECTS: ProjectItem[] = [
     title: 'TENSORFORGE',
     domain: 'Autograd Transformer & WebGL2',
     year: '2026',
-    role: 'ML Kernels, WebWorker & WebGL2 HUD',
+    role: 'ML Kernels, WebWorker & WebGL2 Lab',
     oneLiner:
-      'In-browser micro-GPT training engine (~60.9K params) in pure Float32Array kernels inside a WebWorker, paired with an instanced 3D WebGL2 neural topology Mission Control HUD.',
+      'Daylight Swiss AI Lab running a ~60.5K-param micro-GPT in pure Float32Array WebWorker kernels, paired with a live 3D WebGL2 Transformer topology & Checkpoint Time-Travel.',
     naiveVsReal:
-      'Running autograd on the UI thread or allocating JS objects per tensor stalls frames via garbage collection. Pre-allocating contiguous Float32Array tapes in a WebWorker with exact analytical LayerNorm/GELU/softmax backward passes, global L2 gradient clipping, and 18 Hz Transferable telemetry keeps 3D WebGL2 topology rendering locked at 60 fps.',
+      'Running autograd on the UI thread or allocating JS objects per tensor stalls frames via garbage collection. Pre-allocating contiguous Float32Array tapes in a WebWorker with exact analytical LayerNorm/GELU/softmax backward passes, global L2 clipping, and 18 Hz Transferable telemetry keeps 3D WebGL2 causal arc rendering locked at 60 fps.',
     tech: ['TypeScript', 'Float32Array Kernels', 'WebWorker', 'WebGL2', 'AdamW', 'React 19'],
     metrics: '0 ML deps · 32/32 gradcheck · 18 Hz Transferable',
     liveUrl: './demos/tensorforge/index.html',
@@ -94,11 +94,11 @@ export const PROJECTS: ProjectItem[] = [
     title: 'CONTINUUM // NS2',
     domain: 'WebGL2 Navier-Stokes & Optics',
     year: '2026',
-    role: 'GPGPU Fluid Solver & Shaders',
+    role: 'GPGPU Fluid Solver & Gallery Optics',
     oneLiner:
-      'Full-bleed WebGL2 incompressible Navier-Stokes fluid solver, freehand obstacle wind-tunnel, and inverse-Jacobian caustic optics lab with a spring-damped PDE X-Ray Split Curtain.',
+      'Full-bleed WebGL2 incompressible Navier-Stokes liquid studio featuring screen-space silk crest shading, Wind Tunnel airfoil streamlines, and an opt-in PDE X-Ray inspector.',
     naiveVsReal:
-      '8-bit RGBA8 pressure textures fail Jacobi Poisson convergence and leak across solid walls. Ping-ponging RGBA16F floating-point FBOs (256² sim / 1024² dye) with a single-pass Neumann wall stencil, 36-iteration Jacobi projection, vorticity confinement, and GPU-instanced 28×28 velocity quivers preserves crisp incompressible vortices.',
+      '8-bit RGBA8 pressure textures fail Jacobi Poisson convergence and gl.NEAREST sampling causes stair-stepped isoline stippling. Ping-ponging RGBA16F FBOs (256² sim / 1024² dye) with a single-pass Neumann wall stencil, 36-iter Jacobi projection, and 4-tap manual bilinear isoline sampling produces silky streamlines and crisp pressure contours.',
     tech: ['WebGL2', 'GLSL ES 3.00', 'RGBA16F FBOs', 'Navier-Stokes', 'ACES Filmic', 'TypeScript'],
     metrics: '15 GLSL shaders · RGBA16F 256² sim · 36-iter Jacobi',
     liveUrl: './demos/continuum-ns2/index.html',
@@ -111,11 +111,11 @@ export const PROJECTS: ProjectItem[] = [
     title: 'VECTOR // RL',
     domain: 'TD3 Actor-Critic & Drift Physics',
     year: '2026',
-    role: 'RL Engine, Vehicle Physics & Telemetry',
+    role: 'RL Engine, Vehicle Physics & Proving Ground',
     oneLiner:
-      '8-agent Twin-Critic TD3-Lite Actor-Critic racing cockpit training live with 9-beam LiDAR, 2D Dynamic Bicycle slip-angle drift physics, and a non-self-intersecting Track Pen.',
+      'Autonomous proving ground where 8 agents train a Twin-Critic TD3-Lite policy live with 9-beam LiDAR, 2D Dynamic Bicycle drift physics, projected steering arcs, and a custom Track Pen.',
     naiveVsReal:
-      'Kinematic point-mass cars cannot drift, and naive nearest-point progress rewards cross-lane teleportation or parking. Modeling front/rear tire slip angles (αf, αr, β) with Pacejka-lite lateral saturation, a local-window monotonic progress reward with anti-park penalty, and a 16,384-slot Float32Array Replay Buffer stabilizes live TD3 convergence.',
+      'Kinematic point-mass cars cannot drift, and naive nearest-point rewards encourage cross-lane teleportation or parking. Modeling front/rear tire slip angles (αf, αr, β) with Pacejka-lite lateral saturation, a local-window monotonic progress reward with anti-park penalty, and a 16,384-slot Float32Array Replay Buffer stabilizes live TD3 convergence.',
     tech: ['TypeScript', 'TD3-Lite RL', '2D Bicycle Drift', 'Catmull-Rom Spline', 'Canvas 2D', 'React 19'],
     metrics: '8 parallel agents · 16,384 replay buffer · 0 ML deps',
     liveUrl: './demos/vector-rl/index.html',
@@ -128,9 +128,9 @@ export const PROJECTS: ProjectItem[] = [
     title: 'MONOLITH // DSP',
     domain: 'AudioWorklet PDE Synth & FFT',
     year: '2026',
-    role: 'AudioWorklet DSP, Acoustics & UI',
+    role: 'AudioWorklet DSP, Acoustics & Hardware UI',
     oneLiner:
-      '48 kHz AudioWorklet acoustic physics rack synthesizing a 6-string Karplus-Strong waveguide harp and a 36×36 2D FDTD drum membrane with a custom Radix-2 FFT spectral waterfall.',
+      'Tactile anodized-aluminum 48 kHz AudioWorklet synthesizer combining a 6-string Karplus-Strong waveguide harp, a 36×36 2D FDTD drum membrane, and a custom Radix-2 FFT OLED.',
     naiveVsReal:
       'Using ScriptProcessor, tone libraries, or AnalyserNode hides sample-level physics and stalls on GC. Running an inline-Blob 48 kHz AudioWorklet with 1st-order Thiran allpass fractional delay, a CFL-clamped 24 kHz 2D FDTD membrane Hermite-upsampled to 48 kHz, zero-GC Transferable double-buffers, and a custom N=1024 Cooley-Tukey FFT guarantees glitch-free synthesis.',
     tech: ['WebAudio Worklet', '2D FDTD PDE', 'Karplus-Strong', 'Radix-2 FFT', 'TypeScript', 'React 19'],
