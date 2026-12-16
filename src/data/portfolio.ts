@@ -1,5 +1,5 @@
 export interface ProjectItem {
-  id: 'aether-glsl' | 'kinetix-ui' | 'tensor-lens' | 'type-garden';
+  id: 'tensorforge' | 'continuum-ns2' | 'vector-rl' | 'monolith-dsp';
   index: string;
   title: string;
   domain: string;
@@ -11,7 +11,7 @@ export interface ProjectItem {
   metrics: string;
   liveUrl: string;
   githubUrl: string;
-  previewKind: 'sdf' | 'spring' | 'attention' | 'garden';
+  previewKind: 'tensorforge' | 'continuum' | 'vector' | 'monolith';
 }
 
 export interface ArchiveRepo {
@@ -72,76 +72,86 @@ export const OWNER = {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'aether-glsl',
+    id: 'tensorforge',
     index: '01',
-    title: 'Aether GLSL',
-    domain: 'WebGL2 / SDF Raymarching',
+    title: 'TENSORFORGE',
+    domain: 'Autograd Transformer & WebGL2',
     year: '2026',
-    role: 'Shader Architecture & UI',
+    role: 'ML Kernels, WebWorker & WebGL2 HUD',
     oneLiner:
-      'Pure GLSL ES 3.00 signed-distance-field studio rendering smooth metaballs, gyroid lattices, twisted manifolds, and silk waves on a single fullscreen triangle.',
+      'In-browser micro-GPT training engine (~60.9K params) in pure Float32Array kernels inside a WebWorker, paired with an instanced 3D WebGL2 neural topology Mission Control HUD.',
     naiveVsReal:
-      'Shipping a 1 MB 3D library for faceted polygons creates heavy startup cost and rigid geometry. Raw WebGL2 with gl_VertexID triangle geometry, tetrahedral analytical normals, and polynomial smooth-min (smin) renders organic surfaces at 60 fps in < 80 kB gzipped.',
-    tech: ['WebGL2', 'GLSL ES 3.00', 'Signed Distance Fields', 'ACES Filmic', 'TypeScript'],
-    metrics: '0 Three.js deps · 96-step raymarcher · PNG export',
-    liveUrl: './demos/aether-glsl/index.html',
-    githubUrl: 'https://github.com/hirensansanwal/aether-glsl',
-    previewKind: 'sdf',
+      'Running autograd on the UI thread or allocating JS objects per tensor stalls frames via garbage collection. Pre-allocating contiguous Float32Array tapes in a WebWorker with exact analytical LayerNorm/GELU/softmax backward passes, global L2 gradient clipping, and 18 Hz Transferable telemetry keeps 3D WebGL2 topology rendering locked at 60 fps.',
+    tech: ['TypeScript', 'Float32Array Kernels', 'WebWorker', 'WebGL2', 'AdamW', 'React 19'],
+    metrics: '0 ML deps · 32/32 gradcheck · 18 Hz Transferable',
+    liveUrl: './demos/tensorforge/index.html',
+    githubUrl: 'https://github.com/hirensansanwal/tensorforge',
+    previewKind: 'tensorforge',
   },
   {
-    id: 'kinetix-ui',
+    id: 'continuum-ns2',
     index: '02',
-    title: 'Kinetix UI',
-    domain: 'Spring Physics & Micro-UI',
+    title: 'CONTINUUM // NS2',
+    domain: 'WebGL2 Navier-Stokes & Optics',
     year: '2026',
-    role: 'Interaction & Motion Engineering',
+    role: 'GPGPU Fluid Solver & Shaders',
     oneLiner:
-      'Direct-manipulation lab powered by a custom second-order spring solver: Fitts’s Law radial menu, orthogonal precision scrubber, curve path slider, and velocity dock.',
+      'Full-bleed WebGL2 incompressible Navier-Stokes fluid solver, freehand obstacle wind-tunnel, and inverse-Jacobian caustic optics lab with a spring-damped PDE X-Ray Split Curtain.',
     naiveVsReal:
-      'Linear CSS transitions and naive 1:1 mouse sliders break when users scrub curved paths or drag past bounds. Solving inverse X-projection along cubic Beziers, rubber-band overdrag, and time-scaled Euler springs (1× / 0.25× Slow-Mo) keeps gestures physically locked.',
-    tech: ['TypeScript', 'Second-Order Springs', 'SVG Clip-Paths', 'ARIA Semantics', 'React 19'],
-    metrics: '4 live studies · 0.25× slow-mo debugger · 0 motion libs',
-    liveUrl: './demos/kinetix-ui/index.html',
-    githubUrl: 'https://github.com/hirensansanwal/kinetix-ui',
-    previewKind: 'spring',
+      '8-bit RGBA8 pressure textures fail Jacobi Poisson convergence and leak across solid walls. Ping-ponging RGBA16F floating-point FBOs (256² sim / 1024² dye) with a single-pass Neumann wall stencil, 36-iteration Jacobi projection, vorticity confinement, and GPU-instanced 28×28 velocity quivers preserves crisp incompressible vortices.',
+    tech: ['WebGL2', 'GLSL ES 3.00', 'RGBA16F FBOs', 'Navier-Stokes', 'ACES Filmic', 'TypeScript'],
+    metrics: '15 GLSL shaders · RGBA16F 256² sim · 36-iter Jacobi',
+    liveUrl: './demos/continuum-ns2/index.html',
+    githubUrl: 'https://github.com/hirensansanwal/continuum-ns2',
+    previewKind: 'continuum',
   },
   {
-    id: 'tensor-lens',
+    id: 'vector-rl',
     index: '03',
-    title: 'TensorLens',
-    domain: 'Transformer Self-Attention',
+    title: 'VECTOR // RL',
+    domain: 'TD3 Actor-Critic & Drift Physics',
     year: '2026',
-    role: 'ML Math & Visual Systems',
+    role: 'RL Engine, Vehicle Physics & Telemetry',
     oneLiner:
-      'First-principles TypeScript multi-head self-attention engine visualizing query-key attention arcs, N×N probability matrices, sinusoidal encodings, and Shannon entropy.',
+      '8-agent Twin-Critic TD3-Lite Actor-Critic racing cockpit training live with 9-beam LiDAR, 2D Dynamic Bicycle slip-angle drift physics, and a non-self-intersecting Track Pen.',
     naiveVsReal:
-      'Static attention heatmaps obscure how temperature scaling (τ) and positional encodings reshape routing across heads. Live scaled dot-product softmax((QKᵀ / √dₖ) / τ) with interactive query locking exposes multi-head specialization in real time.',
-    tech: ['TypeScript', 'Scaled Dot-Product Attention', 'SVG Beams', 'React 19', 'Tailwind v4'],
-    metrics: '4 specialized heads · live τ entropy · 0 ML deps',
-    liveUrl: './demos/tensor-lens/index.html',
-    githubUrl: 'https://github.com/hirensansanwal/tensor-lens',
-    previewKind: 'attention',
+      'Kinematic point-mass cars cannot drift, and naive nearest-point progress rewards cross-lane teleportation or parking. Modeling front/rear tire slip angles (αf, αr, β) with Pacejka-lite lateral saturation, a local-window monotonic progress reward with anti-park penalty, and a 16,384-slot Float32Array Replay Buffer stabilizes live TD3 convergence.',
+    tech: ['TypeScript', 'TD3-Lite RL', '2D Bicycle Drift', 'Catmull-Rom Spline', 'Canvas 2D', 'React 19'],
+    metrics: '8 parallel agents · 16,384 replay buffer · 0 ML deps',
+    liveUrl: './demos/vector-rl/index.html',
+    githubUrl: 'https://github.com/hirensansanwal/vector-rl',
+    previewKind: 'vector',
   },
   {
-    id: 'type-garden',
+    id: 'monolith-dsp',
     index: '04',
-    title: 'TypeGarden',
-    domain: 'Generative Typography',
-    year: '2025',
-    role: 'Generative Canvas & Craft',
+    title: 'MONOLITH // DSP',
+    domain: 'AudioWorklet PDE Synth & FFT',
+    year: '2026',
+    role: 'AudioWorklet DSP, Acoustics & UI',
     oneLiner:
-      'Interactive typography canvas where every keystroke weaves deterministic multi-strand botanical vines over and under high-resolution serif letterforms.',
+      '48 kHz AudioWorklet acoustic physics rack synthesizing a 6-string Karplus-Strong waveguide harp and a 36×36 2D FDTD drum membrane with a custom Radix-2 FFT spectral waterfall.',
     naiveVsReal:
-      'Drawing foliage purely behind or on top of glyphs looks pasted on. A 3-pass sandwich compositing pipeline samples serif glyph masks and threads prefix-stable parametric stems through depth-sorted layers.',
-    tech: ['React', 'TypeScript', 'Canvas 2D', 'Parametric Curves', 'Vite'],
-    metrics: '3-pass depth compositing · prefix-stable growth',
-    liveUrl: 'https://hirensansanwal.github.io/TypeGarden/',
-    githubUrl: 'https://github.com/hirensansanwal/TypeGarden',
-    previewKind: 'garden',
+      'Using ScriptProcessor, tone libraries, or AnalyserNode hides sample-level physics and stalls on GC. Running an inline-Blob 48 kHz AudioWorklet with 1st-order Thiran allpass fractional delay, a CFL-clamped 24 kHz 2D FDTD membrane Hermite-upsampled to 48 kHz, zero-GC Transferable double-buffers, and a custom N=1024 Cooley-Tukey FFT guarantees glitch-free synthesis.',
+    tech: ['WebAudio Worklet', '2D FDTD PDE', 'Karplus-Strong', 'Radix-2 FFT', 'TypeScript', 'React 19'],
+    metrics: '48 kHz AudioWorklet · 36×36 FDTD · N=1024 Radix-2 FFT',
+    liveUrl: './demos/monolith-dsp/index.html',
+    githubUrl: 'https://github.com/hirensansanwal/monolith-dsp',
+    previewKind: 'monolith',
   },
 ];
 
 export const ARCHIVE_REPOS: ArchiveRepo[] = [
+  {
+    id: 'type-garden',
+    title: 'TypeGarden',
+    category: 'Generative Typography',
+    oneLiner:
+      'Interactive typography canvas weaving 3-pass depth-sorted botanical vines over and under live serif glyph masks.',
+    tech: ['React', 'TypeScript', 'Canvas 2D', 'Parametric Curves', 'Vite'],
+    githubUrl: 'https://github.com/hirensansanwal/TypeGarden',
+    liveUrl: 'https://hirensansanwal.github.io/TypeGarden/',
+  },
   {
     id: 'campus-delivery-matrix',
     title: 'campus-delivery-matrix',
@@ -221,28 +231,28 @@ export const STORY_CHAPTERS: StoryChapterMeta[] = [
 export const JOURNEY_PANELS: JourneyPanel[] = [
   {
     index: '01',
-    kicker: 'BEAT 01 · VISUAL FORM',
-    title: 'Started with light, form, and',
+    kicker: 'BEAT 01 · VISUAL FORM & OPTICS',
+    title: 'Started with light, fluid, and',
     emphasis: 'composition.',
-    body: 'Before writing production TypeScript, I learned graphic design and 3D object studies—discovering how proportion, negative space, and rim lighting turn raw shapes into quiet visual tension.',
-    codeTitle: 'optics.fresnel.glsl',
+    body: 'Before writing production TypeScript, I studied 3D form, proportion, and rim lighting—evolving from static compositions into real-time RGBA16F Navier-Stokes solvers and inverse-Jacobian refractive caustics.',
+    codeTitle: 'optics.caustics.glsl',
     code: [
-      'float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.2);',
-      'vec3 rim = mix(boneInk, signalVermilion, fresnel);',
-      'fragColor = vec4(acesToneMap(col + rim), 1.0);',
+      'float jac = abs(det(mat2(1.0) - eta * hessianRho(uv)));',
+      'vec3 col = beerLambert(rho) * (I0 / max(jac, 0.12));',
+      'fragColor = vec4(acesToneMap(col), 1.0);',
     ],
   },
   {
     index: '02',
-    kicker: 'BEAT 02 · MOTION PHYSICS',
-    title: 'Interfaces should obey',
+    kicker: 'BEAT 02 · PHYSICAL SYSTEMS',
+    title: 'Software should obey',
     emphasis: 'real physics.',
-    body: 'Static layouts forget how physical objects move. Integrating Lenis inertia, GSAP scrubbed timelines, and second-order Euler springs made every interaction interruptible and weighted.',
-    codeTitle: 'spring.step.ts',
+    body: 'Whether solving 2D FDTD wave PDEs at 48 kHz inside an AudioWorklet or integrating Pacejka-lite tire slip angles in a Dynamic Bicycle model, grounding motion and acoustics in continuous math makes systems feel alive.',
+    codeTitle: 'fdtd.membrane.ts',
     code: [
-      'const force = -k * (x - target) - c * vel;',
-      'vel += force * (dt * timeScale);',
-      'x += vel * (dt * timeScale);',
+      'const lap = u[n] + u[s] + u[e] + u[w] - 4 * u[c];',
+      'const uNext = (2 * u[c] - uPrev[c] + lambdaSq * lap) * damp;',
+      'out[i] = Math.tanh(hermite4pt(uNext));',
     ],
   },
   {
@@ -250,24 +260,24 @@ export const JOURNEY_PANELS: JourneyPanel[] = [
     kicker: 'BEAT 03 · CS & AI FOUNDATIONS',
     title: 'Rishihood University ·',
     emphasis: 'NST.',
-    body: 'Studying Computer Science & Artificial Intelligence at Newton School of Technology, Rishihood University—translating algorithms, linear algebra, and neural architectures into transparent code.',
-    codeTitle: 'attention.softmax.ts',
+    body: 'Studying Computer Science & Artificial Intelligence at Newton School of Technology, Rishihood University—implementing analytical Transformer autograd, AdamW, and Twin-Critic TD3-Lite in zero-GC Float32Arrays.',
+    codeTitle: 'microgpt.grad.ts',
     code: [
-      'const logit = dot(Q[i], K[j]) / Math.sqrt(d_k);',
-      'const weight = exp(logit / tau) / sumExp;',
-      'const entropy = -sum(p * log2(p));',
+      'const dLogits = softmaxProb - oneHotTarget;',
+      'globalClipL2(grads, 1.0);',
+      'adamWStep(params, grads, m, v, lr, weightDecay);',
     ],
   },
   {
     index: '04',
     kicker: 'BEAT 04 · LIVE SHIPS',
-    title: 'Every project runs',
+    title: 'Every system runs',
     emphasis: 'live in browser.',
-    body: 'Zero slide decks, zero placeholder screenshots. From WebGL2 SDF raymarching to Transformer attention routing and generative typography, every work executes cleanly right here.',
+    body: 'Zero slide decks, zero mocked telemetry. From WebWorker Transformer backprop and GPU Navier-Stokes to 8-agent TD3 drift racing and 48 kHz acoustic synthesis, every instrument executes live right here.',
     codeTitle: 'ship.manifest.ts',
     code: [
-      'const suite = [AetherGLSL, KinetixUI, TensorLens, TypeGarden];',
-      'assert(suite.every((app) => app.runsLive && app.strictTS));',
+      'const suite = [TensorForge, ContinuumNS2, VectorRL, MonolithDSP];',
+      'assert(suite.every((app) => app.runsLive && app.zeroMockMath));',
       '// Learning constantly, creating intentionally.',
     ],
   },
@@ -283,30 +293,30 @@ export const PROOF_LEDGER: ProofRow[] = [
   },
   {
     index: '02',
-    metric: '0 Deps',
-    title: 'Aether GLSL — Pure WebGL2 SDF Raymarching Studio',
-    context: '4 analytical signed-distance worlds with tetrahedral normals & ACES tone mapping',
-    tag: 'SHADERS',
+    metric: '32/32',
+    title: 'TENSORFORGE — Pure Float32Array Micro-GPT & 3D WebGL2 HUD',
+    context: '~60.9K-param causal Transformer in WebWorker with finite-diff verified analytical backprop',
+    tag: 'AUTOGRAD / 3D',
   },
   {
     index: '03',
-    metric: '0.25×',
-    title: 'Kinetix UI — Second-Order Spring & Interaction Lab',
-    context: 'Fitts radial menu, orthogonal precision scrubbing & Bezier inverse projection',
-    tag: 'MOTION',
+    metric: 'RGBA16F',
+    title: 'CONTINUUM // NS2 — WebGL2 Navier-Stokes & Caustic Optics Lab',
+    context: '15 GLSL ES 3.00 shaders, 36-iter Jacobi Poisson, Neumann walls & PDE X-Ray Curtain',
+    tag: 'GPGPU / CFD',
   },
   {
     index: '04',
-    metric: '4 Heads',
-    title: 'TensorLens — Scaled Dot-Product Attention Visualizer',
-    context: 'Pure TypeScript Q/K/V matrix projection, temperature entropy & N×N heatmaps',
-    tag: 'AI / ML',
+    metric: '8 Agents',
+    title: 'VECTOR // RL — Multi-Agent TD3-Lite & Dynamic Bicycle Drift Lab',
+    context: '16,384-slot Float32Array replay buffer, 9-beam LiDAR & live Critic Q(s,a) scope',
+    tag: 'RL / PHYSICS',
   },
   {
     index: '05',
-    metric: '3-Pass',
-    title: 'TypeGarden — Generative Botanical Serif Canvas',
-    context: 'Prefix-stable parametric vines woven over and under live serif glyph masks',
-    tag: 'CANVAS',
+    metric: '48 kHz',
+    title: 'MONOLITH // DSP — AudioWorklet Acoustic Physics & FFT Rack',
+    context: '6-string Thiran Karplus-Strong harp, 36×36 2D FDTD drum & N=1024 Radix-2 FFT',
+    tag: 'DSP / PDE',
   },
 ];
